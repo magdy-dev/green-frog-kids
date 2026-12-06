@@ -1,0 +1,72 @@
+<!DOCTYPE html>
+<html lang="en" dir="ltr">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>English Quest — Green Frog Kids</title>
+  <meta name="description" content="Free English games for kids. Word cards with voice, memory game and quizzes from A1 to C2. No sign-up.">
+  <link rel="stylesheet" href="styles.css?v=19">
+</head>
+<body class="english-page">
+  <header class="topbar">
+    <div class="brand">
+      <span class="en-brand-emoji" aria-hidden="true">🦉</span>
+      <span id="appName" data-i18n="appName">English Quest</span>
+    </div>
+    <nav class="nav">
+      <button id="enNavMap" class="nav-link-btn" type="button" data-i18n="navHome">Map</button>
+      <a href="tiny.html" data-i18n="navTiny">🧸 Tiny Corner</a>
+      <a href="tiny.html?game=abc">🔤 ABC</a>
+      <a href="index.html?subject=code" data-i18n="navCoding">💻 Coding</a>
+      <a href="scratch.html" data-i18n="navScratch">🧩 Create</a>
+    </nav>
+    <label class="lang-wrap" for="langSelect">
+      <span class="sr-only">Language</span>
+      <select id="langSelect" aria-label="Language">
+        <option value="en">English</option>
+        <option value="ru">Русский</option>
+        <option value="ar">العربية</option>
+        <option value="es">Español</option>
+        <option value="fr">Français</option>
+        <option value="de">Deutsch</option>
+      </select>
+    </label>
+    <div class="top-actions">
+      <button id="soundToggle" class="icon-btn" type="button" title="Sound">🔊 Sound</button>
+      <button id="helpBtn" class="icon-btn" type="button" data-i18n="help" title="Help">Help</button>
+    </div>
+  </header>
+
+  <main id="enView"></main>
+
+  <footer class="footer">
+    <p>🦉 English Quest — learn with games. Free to use and share.</p>
+  </footer>
+
+  <div id="enFx" aria-hidden="true"></div>
+
+  <div id="guideOverlay" class="overlay" hidden>
+    <div class="guide-card" role="dialog" aria-modal="true" aria-labelledby="guideTitle">
+      <div class="guide-top">
+        <div class="guide-title-wrap"><span class="guide-mascot">🦉</span><h3 id="guideTitle">English Quest</h3></div>
+        <button id="guideClose" class="icon-btn" type="button" aria-label="Close">✕</button>
+      </div>
+      <div class="guide-body">
+        <div id="guideEmoji" class="guide-emoji">🌍</div>
+        <h4 id="guideStepTitle"></h4>
+        <p id="guideStepText"></p>
+        <div id="guideDots" class="guide-dots"></div>
+      </div>
+      <div class="guide-actions">
+        <button id="guidePrev" class="btn btn-ghost btn-small" type="button">← Back</button>
+        <button id="guideSkip" class="btn btn-ghost btn-small" type="button">Skip</button>
+        <button id="guideNext" class="btn btn-primary btn-small" type="button">Next →</button>
+      </div>
+    </div>
+  </div>
+
+  <script src="english-content.js?v=11"></script>
+  <script src="english.js?v=8"></script>
+  <script src="support.js?v=5"></script>
+</body>
+</html>

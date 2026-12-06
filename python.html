@@ -1,0 +1,445 @@
+<!DOCTYPE html>
+<html lang="en" dir="ltr">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Python Lab — Green Frog Kids</title>
+  <meta name="description" content="Free coding games for kids. Learn sequences, loops, conditions, variables, events and functions with cute animal friends.">
+  <link rel="stylesheet" href="styles.css?v=19">
+</head>
+<body>
+  <header class="topbar">
+    <div class="brand">
+      <img src="assets/mascot.svg" alt="" class="logo" width="44" height="44">
+      <span id="appName">Green Frog Kids</span>
+    </div>
+    <nav class="nav">
+      <a href="index.html#home" data-i18n="navHome">Home</a>
+      <a href="english.html" data-i18n="navEnglish">English</a>
+      <a href="tiny.html" data-i18n="navTiny">🧸 Tiny Corner</a>
+      <a href="tiny.html?game=abc">🔤 ABC</a>
+      <a href="index.html#worlds" data-i18n="navWorlds">Worlds</a>
+      <a href="index.html#learn" data-i18n="navLearn">Learn</a>
+      <a href="blocks.html" data-i18n="navBlocks">Blocks</a>
+      <a href="python.html" data-i18n="navPython">Python</a>
+      <a href="js.html" data-i18n="navJS">JavaScript</a>
+      <a href="obby.html" data-i18n="navObby">Roblox</a>
+      <a href="scratch.html" data-i18n="navScratch">🧩 Create</a>
+      <a href="index.html#stickers" data-i18n="navStickers">Stickers</a>
+      <a href="index.html#exam" data-i18n="navExam">Exam</a>
+      <a href="guide.html" data-i18n="navGuide">Guide</a>
+      <a href="index.html#parents" data-i18n="navParents">For parents</a>
+    </nav>
+    <label class="lang-wrap" for="langSelect">
+      <span class="sr-only">Language</span>
+      <select id="langSelect" aria-label="Language">
+        <option value="en">English</option>
+        <option value="ru">Русский</option>
+        <option value="ar">العربية</option>
+        <option value="es">Español</option>
+        <option value="fr">Français</option>
+        <option value="de">Deutsch</option>
+      </select>
+    </label>
+    <div class="top-actions">
+      <button id="chooseSwitch" class="icon-btn" type="button" data-i18n="chooseSwitch" title="Choose subject">🌍</button>
+      <button id="soundToggle" class="icon-btn" type="button" title="Sound">🔊</button>
+      <button id="helpBtn" class="icon-btn" type="button" data-i18n="help" title="Help">Help</button>
+    </div>
+  </header>
+
+  <main>
+    <section id="home" class="hero">
+      <div class="hero-text">
+        <p class="tag" data-i18n="tag">Ages 6–11 · 12 worlds · 6 languages · Free</p>
+        <h1 data-i18n="heroTitle">Learn to code with animal friends!</h1>
+        <p class="lead" data-i18n="heroLead">Play mini games, solve puzzles, and build real blocks in Python and JavaScript. No sign-up. Grown-ups stay nearby.</p>
+        <div class="hero-actions">
+          <a href="index.html#worlds" class="btn btn-primary" data-i18n="startBtn">Start playing →</a>
+          <a href="blocks.html" class="btn btn-ghost" data-i18n="labBtn">Open Code Lab</a>
+          <button id="funnyBtn" class="btn btn-ghost" type="button" data-i18n="funnyBtn">😂 Say something funny</button>
+        </div>
+      </div>
+      <div class="hero-art">
+        <img src="assets/hero-critters.svg" alt="" width="360" height="260">
+      </div>
+    </section>
+
+    <section id="how" class="section section-alt">
+      <div class="section-head">
+        <h2 data-i18n="howTitle">How it works — 3 easy steps</h2>
+      </div>
+      <div id="howGrid" class="how-grid"></div>
+    </section>
+
+    <section id="learn" class="section section-alt">
+      <div class="section-head">
+        <h2 data-i18n="learnTitle">Learn coding — simple explanations</h2>
+        <p class="sub" data-i18n="learnSub">Short pages like a tiny textbook. Read, copy, then try it in a world.</p>
+      </div>
+      <div id="learnGrid" class="learn-grid"></div>
+    </section>
+
+    <section id="worlds" class="section">
+      <div class="section-head">
+        <h2 data-i18n="worldsTitle">Coding worlds</h2>
+        <p class="sub" data-i18n="worldsSub">Each world teaches one big idea. Play, quiz, collect stars.</p>
+      </div>
+      <div id="worldGrid" class="grid"></div>
+    </section>
+
+    <section id="play" class="section section-alt" hidden>
+      <button id="backToWorlds" class="btn btn-small btn-ghost">← <span data-i18n="back">Back</span></button>
+      <div id="playArea"></div>
+    </section>
+
+    <section id="lab" class="section lab-full">
+      <button class="lab-back btn btn-ghost btn-small" type="button" data-i18n="backToMenu">← Back to menu</button>
+      <div class="section-head">
+        <h2 data-i18n="blocksTitle">Scratch-style Blocks</h2>
+        <p class="sub" data-i18n="blocksSub">Drag blocks, press Run, and watch the fox reach the star.</p>
+      </div>
+      <div class="mission-card" id="missionCard-lab">
+        <div class="mission-top"><span class="mission-badge" data-i18n="mission">🎯 Mission</span><span class="mission-count" id="missionCount-lab">Mission 1 / 6</span></div>
+        <h3 id="missionTitle-lab">First steps</h3>
+        <p id="missionGoal-lab">Reach the ⭐ using 4 move blocks.</p>
+        <p class="mission-think" data-i18n="missionThink">Think first: which blocks will you choose?</p>
+        <button id="whyMission-lab" class="btn btn-ghost btn-small why-btn" type="button" data-i18n="whyBtn">💡 Why?</button>
+        <div id="missionWhy-lab" class="mission-why" hidden></div>
+        <div id="missionStatus-lab" class="mission-status" aria-live="polite"></div>
+        <div id="bugStatus-lab" class="bug-status" aria-live="polite"></div>
+        <div id="bugPanel-lab" class="bug-panel" hidden>
+          <strong data-i18n="bugTitle">Oh no — a bug!</strong>
+          <p data-i18n="bugIntro">This code has a mistake. Press Run, see what happens, then fix it so the hero reaches the star!</p>
+        </div>
+        <div class="mini-stickers" id="labStickers-lab" aria-label="My stickers"></div>
+        <button id="nextMission-lab" class="btn btn-primary btn-small mission-next" data-i18n="missionNext" disabled>Next mission →</button>
+      </div>
+      <div class="lab-wrap">
+        <div class="lab-toolbar">
+          <button id="runBlocks" class="btn btn-primary btn-small" data-i18n="runCode">▶ Run code</button>
+          <button id="free-lab" class="btn btn-free btn-small" data-i18n="freePlay">🌟 Free Play</button>
+          <button id="clearBlocks" class="btn btn-ghost btn-small" data-i18n="missionTry">🧹 Try myself</button>
+          <button id="demoBlocks" class="btn btn-ghost btn-small" data-i18n="missionExample">💡 Show example</button>
+          <button id="bugBtn-lab" class="btn btn-bug btn-small" type="button" data-i18n="bugBtn">🐛 Fix the bug</button>
+          <button id="labGuideBtn" class="btn btn-ghost btn-small" data-i18n="tutorial">Mini lesson</button>
+        </div>
+        <p id="freeSub-lab" class="tiny free-sub" data-i18n="freeSub" hidden></p>
+        <div class="lab-main">
+          <div class="lab-left">
+            <div id="blocklyDiv" class="blockly-host"></div>
+            <p class="tiny blockly-tip" data-i18n="whyStartHint">Put your blocks INSIDE the 🏁 when start block. Then press Run.</p>
+          </div>
+          <div class="lab-right">
+            <div class="stage-card">
+              <div class="stage-head" data-i18n="stage">Stage</div>
+              <div id="stage" class="stage">
+                <div id="stageTarget" class="stage-target">⭐</div>
+                <div id="stageActor" class="actor">🦊</div>
+                <div id="stageBubble" class="bubble" hidden></div>
+              </div>
+              <div id="stageLog" class="stage-log"></div>
+              <div id="stageResult" class="code-result" aria-live="polite"></div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section id="pythonLab" class="section section-alt lab-full">
+      <button class="lab-back btn btn-ghost btn-small" type="button" data-i18n="backToMenu">← Back to menu</button>
+      <div class="section-head">
+        <h2 data-i18n="pythonTitle">Python Lab</h2>
+        <p class="sub" data-i18n="pythonSub">Type Python commands, press Run, and see what happens.</p>
+      </div>
+      <div class="mission-card" id="missionCard-pythonLab">
+        <div class="mission-top"><span class="mission-badge" data-i18n="mission">🎯 Mission</span><span class="mission-count" id="missionCount-pythonLab">Mission 1 / 6</span></div>
+        <h3 id="missionTitle-pythonLab">First steps</h3>
+        <p id="missionGoal-pythonLab">Reach the ⭐ using 4 move() calls.</p>
+        <p class="mission-think" data-i18n="missionThink">Think first: which blocks will you choose?</p>
+        <button id="whyMission-pythonLab" class="btn btn-ghost btn-small why-btn" type="button" data-i18n="whyBtn">💡 Why?</button>
+        <div id="missionWhy-pythonLab" class="mission-why" hidden></div>
+        <div id="missionStatus-pythonLab" class="mission-status" aria-live="polite"></div>
+        <div id="bugStatus-pythonLab" class="bug-status" aria-live="polite"></div>
+        <div id="bugPanel-pythonLab" class="bug-panel" hidden>
+          <strong data-i18n="bugTitle">Oh no — a bug!</strong>
+          <p data-i18n="bugIntro">This code has a mistake. Press Run, see what happens, then fix it so the hero reaches the star!</p>
+        </div>
+        <div class="mini-stickers" id="labStickers-pythonLab" aria-label="My stickers"></div>
+        <button id="nextMission-pythonLab" class="btn btn-primary btn-small mission-next" data-i18n="missionNext" disabled>Next mission →</button>
+      </div>
+      <div class="code-lab">
+        <div class="code-lab-edit">
+          <div class="code-lab-bar">
+            <span class="lang-pill">🐍 Python</span>
+            <button id="runPy" class="btn btn-primary btn-small" data-i18n="runCode">▶ Run code</button>
+            <button id="free-pythonLab" class="btn btn-free btn-small" data-i18n="freePlay">🌟 Free Play</button>
+            <button id="demoPy" class="btn btn-ghost btn-small" data-i18n="missionExample">💡 Show example</button>
+            <button id="clearPy" class="btn btn-ghost btn-small" data-i18n="missionTry">🧹 Try myself</button>
+            <button id="bugBtn-pythonLab" class="btn btn-bug btn-small" type="button" data-i18n="bugBtn">🐛 Fix the bug</button>
+          </div>
+          <p id="freeSub-pythonLab" class="tiny free-sub" data-i18n="freeSub" hidden></p>
+          <textarea id="pyCode" dir="auto" spellcheck="false" rows="9"></textarea>
+          <p class="tiny" data-i18n="codeTip">Use say() and move(). Reach the ⭐!</p>
+        </div>
+        <div class="stage-card">
+          <div class="stage-head" data-i18n="stage">Stage</div>
+          <div id="pyStage" class="stage">
+            <div id="pyTarget" class="stage-target">⭐</div>
+            <div id="pyActor" class="actor">🦊</div>
+            <div id="pyBubble" class="bubble" hidden></div>
+          </div>
+          <div id="pyLog" class="stage-log"></div>
+          <div id="pyResult" class="code-result" aria-live="polite"></div>
+        </div>
+      </div>
+    </section>
+
+    <section id="jsLab" class="section lab-full">
+      <button class="lab-back btn btn-ghost btn-small" type="button" data-i18n="backToMenu">← Back to menu</button>
+      <div class="section-head">
+        <h2 data-i18n="jsTitle">JavaScript Lab</h2>
+        <p class="sub" data-i18n="jsSub">Type JavaScript commands, press Run, and see what happens.</p>
+      </div>
+      <div class="mission-card" id="missionCard-jsLab">
+        <div class="mission-top"><span class="mission-badge" data-i18n="mission">🎯 Mission</span><span class="mission-count" id="missionCount-jsLab">Mission 1 / 6</span></div>
+        <h3 id="missionTitle-jsLab">First steps</h3>
+        <p id="missionGoal-jsLab">Reach the ⭐ using 4 move() calls.</p>
+        <p class="mission-think" data-i18n="missionThink">Think first: which blocks will you choose?</p>
+        <button id="whyMission-jsLab" class="btn btn-ghost btn-small why-btn" type="button" data-i18n="whyBtn">💡 Why?</button>
+        <div id="missionWhy-jsLab" class="mission-why" hidden></div>
+        <div id="missionStatus-jsLab" class="mission-status" aria-live="polite"></div>
+        <div id="bugStatus-jsLab" class="bug-status" aria-live="polite"></div>
+        <div id="bugPanel-jsLab" class="bug-panel" hidden>
+          <strong data-i18n="bugTitle">Oh no — a bug!</strong>
+          <p data-i18n="bugIntro">This code has a mistake. Press Run, see what happens, then fix it so the hero reaches the star!</p>
+        </div>
+        <div class="mini-stickers" id="labStickers-jsLab" aria-label="My stickers"></div>
+        <button id="nextMission-jsLab" class="btn btn-primary btn-small mission-next" data-i18n="missionNext" disabled>Next mission →</button>
+      </div>
+      <div class="code-lab">
+        <div class="code-lab-edit">
+          <div class="code-lab-bar">
+            <span class="lang-pill">JS JavaScript</span>
+            <button id="runJs" class="btn btn-primary btn-small" data-i18n="runCode">▶ Run code</button>
+            <button id="free-jsLab" class="btn btn-free btn-small" data-i18n="freePlay">🌟 Free Play</button>
+            <button id="demoJs" class="btn btn-ghost btn-small" data-i18n="missionExample">💡 Show example</button>
+            <button id="clearJs" class="btn btn-ghost btn-small" data-i18n="missionTry">🧹 Try myself</button>
+            <button id="bugBtn-jsLab" class="btn btn-bug btn-small" type="button" data-i18n="bugBtn">🐛 Fix the bug</button>
+          </div>
+          <p id="freeSub-jsLab" class="tiny free-sub" data-i18n="freeSub" hidden></p>
+          <textarea id="jsCode" dir="auto" spellcheck="false" rows="9"></textarea>
+          <p class="tiny" data-i18n="codeTip">Use say() and move(). Reach the ⭐!</p>
+        </div>
+        <div class="stage-card">
+          <div class="stage-head" data-i18n="stage">Stage</div>
+          <div id="jsStage" class="stage">
+            <div id="jsTarget" class="stage-target">⭐</div>
+            <div id="jsActor" class="actor">🦊</div>
+            <div id="jsBubble" class="bubble" hidden></div>
+          </div>
+          <div id="jsLog" class="stage-log"></div>
+          <div id="jsResult" class="code-result" aria-live="polite"></div>
+        </div>
+      </div>
+    </section>
+
+    <section id="obbyLab" class="section section-alt lab-full">
+      <button class="lab-back btn btn-ghost btn-small" type="button" data-i18n="backToMenu">← Back to menu</button>
+      <div class="section-head">
+        <h2 data-i18n="obbyTitle">Roblox-style Builder</h2>
+        <p class="sub" data-i18n="obbySub">Drag blocks to build an obstacle course. Press Run and watch your blocky hero reach the star.</p>
+      </div>
+      <div class="mission-card" id="missionCard-obbyLab">
+        <div class="mission-top"><span class="mission-badge" data-i18n="mission">🎯 Mission</span><span class="mission-count" id="missionCount-obbyLab">Mission 1 / 6</span></div>
+        <h3 id="missionTitle-obbyLab">Short path</h3>
+        <p id="missionGoal-obbyLab">Reach the ⭐ using Walk blocks and a Finish block.</p>
+        <p class="mission-think" data-i18n="missionThink">Think first: which blocks will you choose?</p>
+        <button id="whyMission-obbyLab" class="btn btn-ghost btn-small why-btn" type="button" data-i18n="whyBtn">💡 Why?</button>
+        <div id="missionWhy-obbyLab" class="mission-why" hidden></div>
+        <div id="missionStatus-obbyLab" class="mission-status" aria-live="polite"></div>
+        <div id="bugStatus-obbyLab" class="bug-status" aria-live="polite"></div>
+        <div id="bugPanel-obbyLab" class="bug-panel" hidden>
+          <strong data-i18n="bugTitle">Oh no — a bug!</strong>
+          <p data-i18n="bugIntro">This code has a mistake. Press Run, see what happens, then fix it so the hero reaches the star!</p>
+        </div>
+        <div class="mini-stickers" id="labStickers-obbyLab" aria-label="My stickers"></div>
+        <button id="nextMission-obbyLab" class="btn btn-primary btn-small mission-next" data-i18n="missionNext" disabled>Next mission →</button>
+      </div>
+      <div class="lab-wrap">
+        <div class="lab-toolbar">
+          <button id="runObby" class="btn btn-primary btn-small" data-i18n="runCode">▶ Run code</button>
+          <button id="clearObby" class="btn btn-ghost btn-small" data-i18n="missionTry">🧹 Try myself</button>
+          <button id="demoObby" class="btn btn-ghost btn-small" data-i18n="missionExample">💡 Show example</button>
+          <button id="bugBtn-obbyLab" class="btn btn-bug btn-small" type="button" data-i18n="bugBtn">🐛 Fix the bug</button>
+        </div>
+        <div class="lab-main">
+          <div class="lab-left">
+            <div id="obbyBlocklyDiv" class="blockly-host"></div>
+            <p class="tiny blockly-tip" data-i18n="tipObbySpawn">Every course starts here. Add your blocks after this one.</p>
+          </div>
+          <div class="lab-right">
+            <div class="stage-card">
+              <div class="stage-head" data-i18n="stage">Stage</div>
+              <div id="obbyStage" class="stage obby-stage">
+                <div id="obbyGround" class="obby-ground"></div>
+                <div id="obbyTarget" class="stage-target">⭐</div>
+                <div id="obbyActor" class="obby-hero">🧍</div>
+              </div>
+              <div id="obbyLog" class="stage-log"></div>
+              <div id="obbyResult" class="code-result" aria-live="polite"></div>
+            </div>
+            <p class="tiny" data-i18n="obbyHint">Build: Spawn → Walk → Jump → Bridge → Finish</p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section id="exam" class="section section-alt">
+      <div class="section-head">
+        <h2 data-i18n="examTitle">Final exam</h2>
+        <p class="sub" data-i18n="examSub">12 short questions. See what you learned and get your certificate.</p>
+      </div>
+      <div class="exam-card">
+        <div id="examIntro" class="exam-intro">
+          <div class="exam-emoji">🏆</div>
+          <button id="startExam" class="btn btn-primary" data-i18n="startExam">▶ Start exam</button>
+        </div>
+        <div id="examBody" hidden></div>
+        <div id="examResult" hidden></div>
+      </div>
+    </section>
+
+    <section id="certificate" class="section section-alt">
+      <div class="section-head">
+        <h2 data-i18n="certTitle">Certificate</h2>
+        <p class="sub" data-i18n="certSub">Get 4 or 5 stars in every world to unlock.</p>
+      </div>
+      <div id="certLocked" class="locked" data-i18n="certLocked">🔒 Get 4 or 5 stars in each of the first 6 worlds to unlock.</div>
+      <div id="certCard" class="cert-card" hidden>
+        <div class="cert-top">⭐ CODE CRITTERS ⭐</div>
+        <h3 data-i18n="certAward">Certificate of Coding</h3>
+        <p data-i18n="certThis">This says that</p>
+        <input id="kidName" data-i18n-placeholder="certName" placeholder="write your name" maxlength="24" autocomplete="off">
+        <p data-i18n="certDid">completed all 6 coding worlds.</p>
+        <p class="cert-date" id="certDate"></p>
+        <button id="printCert" class="btn btn-primary" data-i18n="print">Print certificate</button>
+      </div>
+    </section>
+
+    <section id="parents" class="section">
+      <div class="section-head">
+        <h2 data-i18n="parentsTitle">For parents & teachers</h2>
+        <p class="sub" data-i18n="parentsSub">Free, safe, and made for learning.</p>
+      </div>
+      <div class="info-grid">
+        <div class="info-card">
+          <h3 data-i18n="safeTitle">Safe for kids</h3>
+          <ul>
+            <li data-i18n="safe1">No accounts, no ads, no tracking.</li>
+            <li data-i18n="safe2">Progress stays only in this browser.</li>
+            <li data-i18n="safe3">10–15 minutes a day with a grown-up nearby.</li>
+          </ul>
+        </div>
+        <div class="info-card">
+          <h3 data-i18n="learnTitle">What kids learn</h3>
+          <ul>
+            <li data-i18n="learn1">Sequences, loops, conditions, variables, events, functions.</li>
+            <li data-i18n="learn2">How the same idea looks in blocks, JavaScript and Python.</li>
+            <li data-i18n="learn3">Problem solving: try, test, fix.</li>
+          </ul>
+        </div>
+        <div class="info-card">
+          <h3 data-i18n="contactTitle">Contact</h3>
+          <p><strong>Email:</strong> <a href="mailto:markobosh5@gmail.com">markobosh5@gmail.com</a></p>
+          <p><strong>Telegram:</strong> <a href="https://t.me/abc_1_23" target="_blank" rel="noopener noreferrer">@abc_1_23</a></p>
+          <p class="tiny"><a href="https://www.instagram.com/greenfrogkidsapp/" target="_blank" rel="noopener noreferrer">Instagram</a> · <a href="https://www.tiktok.com/@greenfrogkidsapp" target="_blank" rel="noopener noreferrer">TikTok</a> · <a href="https://www.youtube.com/@greenfrogkidsapp" target="_blank" rel="noopener noreferrer">YouTube</a> · <a href="https://boosty.to/codecritterskids/donate" target="_blank" rel="noopener noreferrer">Boosty</a> · <a href="https://www.linkedin.com/in/magdy-shenoda-ba0a40229/" target="_blank" rel="noopener noreferrer">LinkedIn (maker)</a></p>
+          <p class="tiny" data-i18n="coming">Paid courses and printable packs are coming later. App link after publish.</p>
+        </div>
+      </div>
+    </section>
+
+    <section id="stickers" class="section section-alt">
+      <div class="section-head">
+        <h2 data-i18n="stickersTitle">My sticker book</h2>
+        <p class="sub" data-i18n="stickersSub">Solve missions to collect stickers — 7 per lab plus a bonus bug sticker (32 total)!</p>
+      </div>
+      <p class="sticker-count"><strong id="stickerCount">0</strong> <span data-i18n="stickerEarned">stickers collected</span></p>
+      <div id="stickerGrid" class="sticker-grid"></div>
+    </section>
+
+    <section id="guidePage" class="section" hidden>
+      <div class="section-head">
+        <h2 data-i18n="guideTitle">Parent &amp; teacher guide</h2>
+        <p class="sub" data-i18n="guideSub">Answers and explanations for all 28 missions. Use them to help, not to give the answer first.</p>
+      </div>
+      <p class="tiny" data-i18n="guideTip">Tip: ask your child to explain their blocks before you show the answer.</p>
+      <div id="parentGuideContent" class="guide-wrap"></div>
+      <p class="guide-back"><a class="btn btn-ghost" href="index.html" data-i18n="backToMenu">← Back to menu</a></p>
+    </section>
+  </main>
+
+  <footer class="footer">
+    <p data-i18n="footer">Made for young coders. Free to use and share for learning.</p>
+    <div class="supportBox">
+      <p class="tiny" data-i18n="supportNote">Green Frog Kids is free for every child. Made by 🐸 Green Frog. If it helped your family, a small thank-you helps me add more levels.</p>
+      <p><a class="btn btn-ghost" href="https://boosty.to/codecritterskids/donate" target="_blank" rel="noopener" data-i18n="supportBtn">☕ Say thanks to the maker</a></p>
+      <p class="tiny" data-i18n="supportPrivacy">No child data is collected here. Payment happens on Boosty.</p>
+    </div>
+  </footer>
+
+  <div id="fxLayer" aria-hidden="true"></div>
+
+  <div id="chooseOverlay" class="overlay choose-overlay" hidden>
+    <div class="choose-card" role="dialog" aria-modal="true" aria-labelledby="chooseTitle">
+      <div class="choose-mascots"><span>🦊</span><span>🦉</span></div>
+      <h2 id="chooseTitle" data-i18n="chooseTitle">What do you want to learn today?</h2>
+      <p class="sub" data-i18n="chooseSub">Pick a door. You can switch any time!</p>
+      <div class="choose-doors">
+        <button id="chooseEnglish" class="door door-en" type="button">
+          <span class="door-emoji">🗣️</span>
+          <strong data-i18n="chooseEnglishTitle">English Quest</strong>
+          <span class="door-desc" data-i18n="chooseEnglishSub">Words, games and voice — from A1 to C2</span>
+          <span class="door-go" data-i18n="chooseGo">Go →</span>
+        </button>
+        <button id="chooseCode" class="door door-code" type="button">
+          <span class="door-emoji">💻</span>
+          <strong data-i18n="chooseCodeTitle">Code Critters</strong>
+          <span class="door-desc" data-i18n="chooseCodeSub">Blocks, Python and JavaScript</span>
+          <span class="door-go" data-i18n="chooseGo">Go →</span>
+        </button>
+      </div>
+    </div>
+  </div>
+
+  <div id="guideOverlay" class="overlay" hidden>
+    <div class="guide-card" role="dialog" aria-modal="true" aria-labelledby="guideTitle">
+      <div class="guide-top">
+        <div class="guide-title-wrap"><span class="guide-mascot">🦊</span><h3 id="guideTitle">Welcome!</h3></div>
+        <button id="guideClose" class="icon-btn" type="button" aria-label="Close">✕</button>
+      </div>
+      <div class="guide-body">
+        <div id="guideEmoji" class="guide-emoji">🌍</div>
+        <h4 id="guideStepTitle"></h4>
+        <p id="guideStepText"></p>
+        <div id="guideDots" class="guide-dots"></div>
+      </div>
+      <div class="guide-actions">
+        <button id="guidePrev" class="btn btn-ghost btn-small" type="button">← Back</button>
+        <button id="guideSkip" class="btn btn-ghost btn-small" type="button">Skip</button>
+        <button id="guideNext" class="btn btn-primary btn-small" type="button">Next →</button>
+      </div>
+    </div>
+  </div>
+
+  <script src="content.js?v=13"></script>
+  <script src="blockly/blockly_compressed.js"></script>
+  <script src="blockly/blocks_compressed.js"></script>
+  <script src="blockly/javascript_compressed.js"></script>
+  <script src="blockly/python_compressed.js"></script>
+  <script src="blockly/blockly-msgs.js"></script>
+  <script>window.CR_LAB = "pythonLab";</script>
+  <script src="app.js?v=14"></script>
+  <script src="support.js?v=5"></script>
+</body>
+</html>

@@ -1,0 +1,48 @@
+<!DOCTYPE html>
+<html lang="en" dir="ltr">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Tiny Corner — Green Frog Kids</title>
+  <meta name="description" content="Free big-button tap games for ages 3 and up. Listen, tap animals, colours and kind actions, and collect gems. No sign-up, no ads.">
+  <link rel="stylesheet" href="styles.css?v=19">
+</head>
+<body class="tiny-page">
+  <header class="topbar">
+    <div class="brand">
+      <span class="tiny-brand" aria-hidden="true">🧸</span>
+      <span id="appName" data-i18n="appName">Tiny Corner</span>
+    </div>
+    <nav class="nav">
+      <a href="english.html" data-i18n="navEnglish">🗣️ English</a>
+      <a href="tiny.html?game=abc">🔤 ABC</a>
+      <a href="index.html?subject=code" data-i18n="navCoding">💻 Coding</a>
+      <a href="scratch.html" data-i18n="navScratch">🧩 Create</a>
+    </nav>
+    <label class="lang-wrap" for="langSelect">
+      <span class="sr-only">Language</span>
+      <select id="langSelect" aria-label="Language">
+        <option value="en">English</option>
+        <option value="ru">Русский</option>
+        <option value="ar">العربية</option>
+        <option value="es">Español</option>
+        <option value="fr">Français</option>
+        <option value="de">Deutsch</option>
+      </select>
+    </label>
+    <div class="top-actions">
+      <button id="soundToggle" class="icon-btn" type="button" title="Sound">🔊</button>
+    </div>
+  </header>
+
+  <main id="tinyView"></main>
+
+  <footer class="footer">
+    <p>🧸 Tiny Corner — listen, tap, play, collect gems. Free to use and share.</p>
+  </footer>
+
+  <script src="tiny-content.js?v=9"></script>
+  <script src="tiny.js?v=12"></script>
+  <script src="support.js?v=5"></script>
+</body>
+</html>

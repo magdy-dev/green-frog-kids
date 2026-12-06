@@ -1,0 +1,106 @@
+<!DOCTYPE html>
+<html lang="en" dir="ltr">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Scratch Studio — Green Frog Kids</title>
+  <meta name="description" content="Pick blocks and make your own game or story. 10 free creative levels for kids. No sign-up, no video files.">
+  <link rel="stylesheet" href="styles.css?v=20">
+</head>
+<body class="scratch-page">
+  <header class="topbar">
+    <div class="brand">
+      <span class="tiny-brand" aria-hidden="true">🧩</span>
+      <span id="appName" data-i18n="appName">Scratch Studio</span>
+    </div>
+    <nav class="nav">
+      <a href="index.html#home" data-i18n="navHome">Home</a>
+      <a href="english.html" data-i18n="navEnglish">English</a>
+      <a href="tiny.html" data-i18n="navTiny">🧸 Tiny</a>
+      <a href="index.html?subject=code" data-i18n="navCoding">💻 Coding</a>
+      <a href="scratch.html" data-i18n="navCreate">🧩 Create</a>
+      <a href="guide.html" data-i18n="navGuide">Guide</a>
+      <a href="index.html#parents" data-i18n="navParents">For parents</a>
+    </nav>
+    <label class="lang-wrap" for="langSelect">
+      <span class="sr-only">Language</span>
+      <select id="langSelect" aria-label="Language">
+        <option value="en">English</option>
+        <option value="ru">Русский</option>
+        <option value="ar">العربية</option>
+        <option value="es">Español</option>
+        <option value="fr">Français</option>
+        <option value="de">Deutsch</option>
+      </select>
+    </label>
+    <button id="soundToggle" class="btn btn-ghost btn-small" type="button" aria-label="Sound">🔊</button>
+  </header>
+
+  <main>
+    <section class="section" id="scratchHome">
+      <div class="section-head">
+        <h1 id="pageTitle" data-i18n="pageTitle">Build a game or a story</h1>
+        <p class="sub" id="pageSub" data-i18n="pageSub">Pick blocks, press Run, and watch your idea come alive.</p>
+      </div>
+
+      <div class="scratch-levelbar">
+        <div id="levelList" class="sc-levels" role="group" aria-label="Levels"></div>
+        <button id="resetBtn" class="btn btn-ghost btn-small" type="button" data-i18n="reset">🔄 Reset stars</button>
+      </div>
+
+      <div class="mission-card sc-card">
+        <div class="mission-top">
+          <span class="mission-badge" id="levelKind">Story</span>
+          <span class="mission-count"><span data-i18n="levelWord">Level</span> <b id="levelNum">1 of 10</b></span>
+          <span id="levelStars" class="stars">☆☆☆</span>
+        </div>
+        <h2 id="levelName">First words</h2>
+        <p class="mission-goal"><b data-i18n="goal">🎯 Your mission</b><br><span id="goalText">Make the frog say hello.</span></p>
+        <p class="mission-why"><b data-i18n="hint">💡 Hint</b><br><span id="hintText">Use Say inside Start.</span></p>
+      </div>
+
+      <div class="lab-wrap">
+        <div class="lab-toolbar">
+          <button id="runBtn" class="btn btn-primary" type="button" data-i18n="run">▶ Run</button>
+          <button id="exampleBtn" class="btn btn-ghost" type="button" data-i18n="example">💡 Show example</button>
+          <button id="clearBtn" class="btn btn-ghost" type="button" data-i18n="clear">🧹 Clear</button>
+          <button id="nextBtn" class="btn btn-ghost" type="button" data-i18n="next">Next level →</button>
+          <span id="blockCount" class="tiny"></span>
+        </div>
+        <div class="lab-main">
+          <div class="lab-left">
+            <div id="blocklyDiv" class="blockly-host blockly-scratch"></div>
+            <p class="tiny blockly-tip">🧩 Drag blocks into 🏁 Start. Stack them to make your own game or story.</p>
+          </div>
+          <div class="lab-right">
+            <div class="stage-card">
+              <div class="stage-head"><span data-i18n="stage">Your stage</span><span id="scoreShow">📦 0</span></div>
+              <div id="scratchStage" class="scratch-stage">
+                <span id="scratchScene" class="scratch-scene" aria-hidden="true">🏞️</span>
+                <span id="scratchStar" class="scratch-star" aria-hidden="true" hidden>⭐</span>
+                <span id="scratchActor" class="scratch-actor" aria-hidden="true">🐸</span>
+                <span id="scratchBubble" class="bubble" hidden></span>
+              </div>
+              <pre id="scratchLog" class="stage-log"></pre>
+              <div id="scratchResult" class="code-result"></div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer class="footer">
+    <p class="tiny" data-i18n="supportNote">Made by 🐸 Green Frog. Free for every child.</p>
+    <p class="tiny">No sign-up. No ads. No video files.</p>
+  </footer>
+
+  <div id="fxLayer" aria-hidden="true"></div>
+
+  <script src="blockly/blockly_compressed.js"></script>
+  <script src="blockly/blocks_compressed.js"></script>
+  <script src="blockly/blockly-msgs.js"></script>
+  <script src="scratch-content.js?v=2"></script>
+  <script src="scratch.js?v=4"></script>
+</body>
+</html>
