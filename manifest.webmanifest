@@ -1,0 +1,25 @@
+{
+  "name": "Green Frog Kids",
+  "short_name": "Green Frog",
+  "description": "Free coding and English games for kids.",
+  "start_url": "./index.html",
+  "scope": "./",
+  "display": "standalone",
+  "background_color": "#f6fbf7",
+  "theme_color": "#2f9e63",
+  "orientation": "any",
+  "icons": [
+    {
+      "src": "assets/mascot.svg",
+      "sizes": "any",
+      "type": "image/svg+xml",
+      "purpose": "any"
+    },
+    {
+      "src": "assets/mascot.svg",
+      "sizes": "any",
+      "type": "image/svg+xml",
+      "purpose": "maskable"
+    }
+  ]
+}
